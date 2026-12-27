@@ -9,33 +9,33 @@ nav_order: 3
 
 <div class="row justify-content-sm-center">
   <div class="col-sm-12 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03001.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03001.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC03001-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC03001-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 770px, 100vw" width="1920" height="1080" alt="Small waterfall flowing over moss-covered rocks in a forest">
   </div>
   <div class="col-sm-6 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02942.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02942.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC02942-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC02942-1200.webp' | relative_url }} 1174w" sizes="(min-width: 800px) 370px, (min-width: 576px) 50vw, 100vw" width="1174" height="1920" loading="lazy" alt="Silhouette of a person facing a large sea rock on a beach at dusk, with a crescent moon">
   </div>
   <div class="col-sm-6 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03018.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03018.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC03018-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC03018-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 370px, (min-width: 576px) 50vw, 100vw" width="1615" height="1920" loading="lazy" alt="Crowded cobblestone street lined with old stone buildings and a tall church spire">
   </div>
   <div class="col-sm-6 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02111-3.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02111-3.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC02111-3-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC02111-3-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 370px, (min-width: 576px) 50vw, 100vw" width="1282" height="1920" loading="lazy" alt="Sunburst shining through a large tree over a bright green lawn">
   </div>
   <div class="col-sm-6 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/FullSizeRender.jpg' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/FullSizeRender.jpg' | relative_url }}" srcset="{{ '/assets/img/photography/FullSizeRender-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/FullSizeRender-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 370px, (min-width: 576px) 50vw, 100vw" width="1216" height="1920" loading="lazy" alt="Artist in a cap painting on a folding stool on a tree-lined brick street">
   </div>
   <div class="col-sm-6 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03081.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03081.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC03081-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC03081-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 370px, (min-width: 576px) 50vw, 100vw" width="1426" height="1920" loading="lazy" alt="Stone bridge leading to a castle under a cloudy sky">
   </div>
   <div class="col-sm-6 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03090.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03090.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC03090-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC03090-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 370px, (min-width: 576px) 50vw, 100vw" width="1866" height="1920" loading="lazy" alt="Portrait of a smiling person in glasses with a stone castle behind">
   </div>
   <div class="col-sm-12 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02116.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02116.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC02116-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC02116-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 770px, 100vw" width="1920" height="1080" loading="lazy" alt="Grand building and street lights reflected in still water at night">
   </div>
   <div class="col-sm-12 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02170.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC02170.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC02170-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC02170-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 770px, 100vw" width="1920" height="1060" loading="lazy" alt="Cyclist crossing a canal bridge lined with parked bicycles">
   </div>
   <div class="col-sm-12 mt-3">
-    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03145.JPG' | relative_url }}" alt="photo">
+    <img class="img-fluid rounded" src="{{ '/assets/img/photography/DSC03145.JPG' | relative_url }}" srcset="{{ '/assets/img/photography/DSC03145-800.webp' | relative_url }} 800w, {{ '/assets/img/photography/DSC03145-1200.webp' | relative_url }} 1200w" sizes="(min-width: 800px) 770px, 100vw" width="1920" height="945" loading="lazy" alt="Jagged rock pinnacles above green hills and a wide bay">
   </div>
 </div>
