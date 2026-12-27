@@ -4,6 +4,7 @@ permalink: /repositories/
 title: Repositories
 description: Pulling latest stats from GitHub.
 nav: false
+published: false # hidden until there is content for this page
 nav_order: 3
 ---
 

@@ -4,6 +4,7 @@ title: Projects
 permalink: /projects/
 description: Some of the most interesting projects I have worked on.
 nav: false
+published: false # hidden until there is content for this page
 nav_order: 2
 display_categories: [Research, Misc.]
 horizontal: false

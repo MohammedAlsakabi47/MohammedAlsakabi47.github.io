@@ -1,10 +1,8 @@
-# My Portfolio (work in progress)
+# Mohammed Alsakabi's website
 
-[![deploy](https://github.com/Siddhant-Ray/Siddhant-Ray.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/Siddhant-Ray/Siddhant-Ray.github.io/actions/workflows/deploy.yml)
-[![demo](https://img.shields.io/badge/theme-demo-brightgreen.svg)](https://siddhant-ray.github.io/)
+[![deploy](https://github.com/MohammedAlsakabi47/MohammedAlsakabi47.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/MohammedAlsakabi47/MohammedAlsakabi47.github.io/actions/workflows/deploy.yml)
 
-A simple, clean, and responsive [Jekyll](https://jekyllrb.com/) theme for academics.
-If you like the theme, give it a star! This repository is based of [`al-folio`](https://github.com/alshedivat/al-folio) with some cool modifications.
+Source for [malsakabi.com](https://malsakabi.com), built with [Jekyll](https://jekyllrb.com/) and based on the [`al-folio`](https://github.com/alshedivat/al-folio) theme.
 
 ## Lighthouse PageSpeed Insights
 
