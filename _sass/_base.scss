@@ -125,6 +125,29 @@ blockquote {
   }
 }
 
+// Photography: two photos side by side at equal height, without cropping.
+// Each photo's flex-grow is its width / height ratio (set in photography.md).
+.photo-pair {
+  img {
+    width: 100%;
+  }
+  > div + div {
+    margin-top: 1rem;
+  }
+  @media (min-width: 576px) {
+    display: flex;
+    align-items: flex-start;
+    > div {
+      flex-basis: 0;
+      min-width: 0;
+    }
+    > div + div {
+      margin-top: 0;
+      margin-left: 1rem;
+    }
+  }
+}
+
 .post-description {
   margin-bottom: 2rem;
   font-size: 0.875rem;
