@@ -11,6 +11,23 @@ profile:
   address: >
 
 news: true  # includes a list of news items
+experience: # shown between the news and the selected papers, newest first
+  - years: "2026"
+    role: Head Teaching Assistant
+    place: Carnegie Mellon University
+    summary: Led weekly recitations in Signals and Systems for more than 90 students, and designed homework and exam problems.
+  - years: "2024"
+    role: Teaching Assistant
+    place: Carnegie Mellon University
+    summary: Led weekly recitations in Principles and Engineering Applications of AI for more than 50 students, covering the foundations of machine learning.
+  - years: "2022"
+    role: Machine Learning Engineering Intern
+    place: BlueFusion Inc.
+    summary: Built an image-translation framework that turns camera images into synthetic sensor data, which was adopted across the company.
+  - years: "2019–2021"
+    role: Signal Processing Engineer
+    place: PSDSARC
+    summary: Combined classical signal processing with neural networks for signal classification, and built real-time, multi-channel processing systems.
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---

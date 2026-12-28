@@ -1,0 +1,17 @@
+
+          <div class="news">
+            <h2>Experience</h2>
+            <div class="table-responsive">
+              <table class="table table-sm table-borderless">
+              {%- for item in page.experience %}
+                <tr>
+                  <th scope="row" class="text-nowrap">{{ item.years }}</th>
+                  <td>
+                    <span class="font-weight-bold">{{ item.role }}</span>, {{ item.place }}<br>
+                    {{ item.summary }}
+                  </td>
+                </tr>
+              {%- endfor %}
+              </table>
+            </div>
+          </div>
