@@ -125,6 +125,17 @@ blockquote {
   }
 }
 
+// Keep tall paper figures from dominating the publication list.
+.publications ol.bibliography li img.preview {
+  width: auto;
+  max-width: 100%;
+  max-height: 180px;
+
+  @media (max-width: 575.98px) {
+    max-width: 200px;
+  }
+}
+
 // Show enlarged figures above the fixed navbar.
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
