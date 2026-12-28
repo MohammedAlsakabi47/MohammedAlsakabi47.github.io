@@ -9,7 +9,8 @@ intro: >-
   <a href="https://www.google.com/maps/search/?api=1&amp;query=Cannon+Beach+Oregon" target="_blank" rel="noopener noreferrer">Cannon Beach, Oregon</a>;
   <a href="https://www.google.com/maps/search/?api=1&amp;query=Redwood+National+Park+California" target="_blank" rel="noopener noreferrer">Redwood National Park, California</a>;
   <a href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh+Scotland" target="_blank" rel="noopener noreferrer">Edinburgh</a> and the <a href="https://www.google.com/maps/search/?api=1&amp;query=Isle+of+Skye+Scotland" target="_blank" rel="noopener noreferrer">Isle of Skye</a>, Scotland;
-  and <a href="https://www.google.com/maps/search/?api=1&amp;query=Amsterdam+Netherlands" target="_blank" rel="noopener noreferrer">Amsterdam, the Netherlands</a>.
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Amsterdam+Netherlands" target="_blank" rel="noopener noreferrer">Amsterdam, the Netherlands</a>;
+  and <a href="https://www.google.com/maps/search/?api=1&amp;query=Paris+France" target="_blank" rel="noopener noreferrer">Paris, France</a>.
 nav: true
 nav_order: 3
 ---
