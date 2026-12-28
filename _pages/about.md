@@ -23,7 +23,7 @@ My work primarily explores periodic embeddings for representation learning and t
 </p>
 
 <p>
-Outside of research, I am interested in photography (ask me about my portfolio), as well as algorithmic stock and cryptocurrency trading. In my free time, I design and deploy original mid- to high-frequency trading bots in Python on cloud infrastructure.
+Outside of research, I am interested in photography (see sample photos under <a href="/photography/">Photography</a>), as well as algorithmic stock and cryptocurrency trading. In my free time, I design and deploy original rule-based mid-frequency trading bots in Python on cloud infrastructure.
 </p>
 
 <p>
