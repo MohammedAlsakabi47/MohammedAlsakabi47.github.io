@@ -19,7 +19,7 @@ I am a fourth-year PhD student in the Electrical and Computer Engineering Depart
 </p>
 
 <p>
-My work primarily explores periodic embeddings for representation learning and their applications across deep learning systems. More recently, I have been developing methods that leverage spectral information within input embeddings and neural architectures to significantly enhance the representation capacity of neural networks. You can learn more about these directions through my <a href="/publications">publications</a>.
+My work primarily explores periodic embeddings for representation learning and their applications across deep learning systems. More recently, I have been developing methods that leverage spectral information within input embeddings and neural architectures to significantly enhance the representation capacity of neural networks. You can learn more about these directions through my <a href="#selected-publications">Selected Publications</a>.
 </p>
 
 <p>
