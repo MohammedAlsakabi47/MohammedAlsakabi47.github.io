@@ -15,11 +15,11 @@ experience: # shown between the news and the selected papers, newest first
   - years: "2026"
     role: Head Teaching Assistant
     place: Carnegie Mellon University
-    summary: Led weekly recitations in Signals and Systems for more than 90 students, and designed homework and exam problems.
+    summary: Led weekly recitations in <a href="https://courses.ece.cmu.edu/18290">Signals and Systems</a> for more than 90 students, and designed homework and exam problems.
   - years: "2024"
     role: Teaching Assistant
     place: Carnegie Mellon University
-    summary: Led weekly recitations in Principles and Engineering Applications of AI for more than 50 students, covering the foundations of machine learning.
+    summary: Led weekly recitations in <a href="https://courses.ece.cmu.edu/18662">Principles and Engineering Applications of AI</a> for more than 50 students, covering the foundations of machine learning.
   - years: "2022"
     role: Machine Learning Engineering Intern
     place: BlueFusion Inc.
