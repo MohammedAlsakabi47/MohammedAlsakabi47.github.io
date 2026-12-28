@@ -2,7 +2,7 @@
 layout: page
 permalink: /photography/
 title: Photography
-description:
+description: A selection of my photographs.
 nav: true
 nav_order: 3
 ---
