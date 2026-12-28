@@ -5,9 +5,9 @@
         <div class="col-sm-3">
         {%- if entry.preview -%}
           {% if entry.preview contains '://' -%}
-          <img class="preview z-depth-1 rounded" alt="" src="{{ entry.preview }}">
+          <img class="preview z-depth-1 rounded" alt="Figure from the paper"{% unless entry.preview contains 'placeholder' %} data-zoomable{% endunless %} src="{{ entry.preview }}">
           {%- else -%}
-          <img class="preview z-depth-1 rounded" alt="" src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}">
+          <img class="preview z-depth-1 rounded" alt="Figure from the paper"{% unless entry.preview contains 'placeholder' %} data-zoomable{% endunless %} src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}">
           {%- endif -%}
         {%- endif -%}
         {%- if entry.abbr -%}

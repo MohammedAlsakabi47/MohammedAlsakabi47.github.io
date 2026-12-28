@@ -125,6 +125,12 @@ blockquote {
   }
 }
 
+// Show enlarged figures above the fixed navbar.
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 1050;
+}
+
 // Photography: two photos side by side at equal height, without cropping.
 // Each photo's flex-grow is its width / height ratio (set in photography.md).
 .photo-pair {
