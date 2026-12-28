@@ -19,7 +19,7 @@ I am a fourth-year PhD student in the Electrical and Computer Engineering Depart
 </p>
 
 <p>
-My work primarily explores periodic embeddings for representation learning and their applications across deep learning systems. More recently, I have been developing methods that leverage spectral information within input embeddings and neural architectures to significantly enhance the representation capacity of neural networks. You can learn more about these directions through my <a href="#selected-publications">Selected Publications</a>.
+My work primarily explores periodic embeddings for representation learning and their applications across deep learning systems. More recently, I have been developing implicit neural representations (INRs) that use classical signal processing principles to choose their frequencies. For example, FM-SIREN and FM-FINER reduce feature redundancy by nearly 50% without extra network depth. You can learn more about these directions through my <a href="#selected-publications">Selected Publications</a>.
 </p>
 
 <p>
@@ -27,7 +27,7 @@ Outside of research, I am interested in photography (see sample photos under <a 
 </p>
 
 <p>
-If you are interested in learning more about my work, collaborating on research in representation learning for computer vision or vision-language models, or working together on algorithmic trading systems, feel free to reach out.
+If you are interested in learning more about my work, collaborating on research in representation learning for computer vision or vision-language models, or working together on algorithmic trading systems, feel free to <a href="mailto:{{ site.email | encode_email }}">reach out</a>.
 </p> 
 
 <!--- Put your address / P.O. box / other info right below your picture. You can also disable any these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
