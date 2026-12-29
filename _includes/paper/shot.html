@@ -1,0 +1,4 @@
+<figure class="shot">
+<img src="{{ include.img | prepend: '/assets/img/' | relative_url }}" alt="{{ include.alt }}" width="{{ include.w }}" height="{{ include.h }}" {% unless include.eager %}loading="lazy" {% endunless %}data-zoomable>
+<figcaption><span class="method {{ include.method | slugify }}">{{ include.method }}{% if include.method contains 'FM-' %} <span class="ours">(our work)</span>{% endif %}</span>{% if include.score %} <span class="score">{{ include.score }}</span>{% endif %}</figcaption>
+</figure>

@@ -1,0 +1,325 @@
+/*******************************************************************************
+ * Pages for a single paper (_layouts/paper.html)
+ ******************************************************************************/
+
+.paper {
+  // One color per method, used everywhere on the page.
+  --m-siren: #b794f4;
+  --m-finer: #5fb0e8;
+  --m-fm-siren: #f07f6e;
+  --m-fm-finer: #68d36c;
+
+  h2 {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+  }
+  h3 {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  sup {
+    color: inherit;
+  }
+}
+
+.paper-header {
+  text-align: center;
+
+  .post-title {
+    font-size: 2rem;
+    line-height: 1.25;
+    @media (max-width: 575.98px) {
+      font-size: 1.5rem;
+    }
+  }
+  p {
+    margin-bottom: 0.75rem;
+  }
+  .paper-authors span {
+    display: inline-block;
+    margin: 0 0.6rem;
+  }
+  .paper-affiliations {
+    font-size: 0.9rem;
+  }
+  .paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 1rem 0;
+    .btn {
+      min-height: 44px;
+      margin: 0.25rem;
+      padding: 0.6rem 1.1rem;
+      font-size: 0.9rem;
+      text-transform: none;
+      color: var(--global-text-color);
+      border: 1px solid var(--global-text-color);
+      &:hover {
+        color: var(--global-theme-color);
+        border-color: var(--global-theme-color);
+      }
+      // A link without a url yet
+      &.soon {
+        color: var(--global-text-color);
+        border-color: var(--global-text-color);
+        border-style: dashed;
+        opacity: 0.6;
+        cursor: default;
+      }
+    }
+  }
+  .paper-finding {
+    max-width: 38rem;
+    margin: 1.25rem auto 1.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+// Method names carry their color as a dot, so the text stays readable.
+.method {
+  white-space: nowrap;
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--global-text-color-light);
+  }
+  &.siren::before { background: var(--m-siren); }
+  &.finer::before { background: var(--m-finer); }
+  &.fm-siren::before { background: var(--m-fm-siren); }
+  &.fm-finer::before { background: var(--m-fm-finer); }
+}
+
+.ours {
+  font-weight: 500;
+}
+
+// Same input, one image per method: two per row on phones.
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.75rem;
+  margin: 1.5rem 0 0.75rem;
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  }
+  .shot {
+    margin: 0;
+    img {
+      width: 100%;
+      border-radius: 4px;
+    }
+    figcaption {
+      margin-top: 0.4rem;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .score {
+      display: block;
+      font-weight: 500;
+    }
+  }
+}
+
+.paper-note {
+  font-size: 0.875rem;
+}
+
+// Comparison slider
+.compare {
+  margin: 1.5rem auto;
+
+  .compare-view {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: ew-resize;
+    touch-action: pan-y; // sideways drags move the divider, vertical ones scroll the page
+    user-select: none;
+  }
+  .compare-view img {
+    display: block;
+    width: 100%;
+    pointer-events: none;
+  }
+  .compare-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+  }
+  .compare-bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos, 50%);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    &::after {
+      content: "\2194";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 36px;
+      height: 36px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #fff;
+      color: #1c1c1d;
+      line-height: 36px;
+      text-align: center;
+    }
+  }
+  .compare-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  .compare-range {
+    width: 100%;
+    height: 32px;
+    accent-color: var(--global-theme-color);
+  }
+  .compare-pick {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -0.25rem;
+    button {
+      min-height: 44px;
+      margin: 0.25rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--global-text-color);
+      font-size: 0.9rem;
+      &[aria-pressed="true"] {
+        border-color: var(--global-theme-color);
+      }
+    }
+  }
+}
+// Without JavaScript the controls do nothing, so hide them.
+.compare:not(.ready) {
+  .compare-range, .compare-pick { display: none; }
+}
+
+.paper-bibtex {
+  position: relative;
+  pre {
+    overflow-x: auto;
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+  button {
+    min-height: 44px;
+    margin-bottom: 0.5rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--global-text-color);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--global-text-color);
+    font-size: 0.9rem;
+  }
+}
+
+.paper mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+// Diagram of one layer per method (_includes/paper/fm-siren/)
+.nets {
+  max-width: none;
+  margin: 1.5rem 0;
+
+  .nets-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--global-divider-color);
+    @media (min-width: 576px) {
+      grid-template-columns: 11rem repeat(2, minmax(0, 1fr));
+      gap: 1rem 2.5rem;
+      align-items: center;
+    }
+  }
+  p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+  }
+  .nets-head {
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .nets-source {
+    img {
+      width: 7rem;
+      margin: 0.25rem 0 0.5rem;
+      border-radius: 4px;
+    }
+    // On phones the text sits above its two networks, with the photo beside it.
+    @media (max-width: 575.98px) {
+      grid-column: 1 / -1;
+      img {
+        float: right;
+        width: 5rem;
+        margin: 0 0 0 1rem;
+      }
+    }
+  }
+  .nets-net {
+    text-align: center;
+    p { margin-top: 0.5rem; }
+  }
+}
+.net {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto;
+
+  &.siren { --wave: var(--m-siren); }
+  &.finer { --wave: var(--m-finer); }
+  &.fm-siren { --wave: var(--m-fm-siren); }
+  &.fm-finer { --wave: var(--m-fm-finer); }
+
+  .net-lines path {
+    stroke: var(--global-text-color);
+    stroke-width: 1.2;
+    opacity: 0.45;
+  }
+  .net-nodes circle {
+    fill: var(--global-bg-color);
+    stroke: var(--global-text-color);
+    stroke-width: 1.5;
+  }
+  .net-waves path {
+    fill: none;
+    stroke: var(--wave);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .net-text text {
+    fill: var(--global-text-color);
+    font-size: 19px;
+    font-style: italic;
+    text-anchor: middle;
+  }
+}
