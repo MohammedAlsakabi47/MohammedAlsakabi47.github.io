@@ -48,9 +48,13 @@ layout: default
             <!-- Selected papers -->
             {%- include selected_papers.html %}
           {%- endif %}
+          {% if page.education -%}
+          <!-- Education -->
+          {%- include timeline.html title="Education" items=page.education %}
+          {%- endif %}
           {% if page.experience -%}
           <!-- Experience -->
-          {%- include experience.html %}
+          {%- include timeline.html title="Experience" items=page.experience %}
           {%- endif %}
           {%- if page.social %}
           <!-- Social -->

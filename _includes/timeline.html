@@ -1,0 +1,19 @@
+
+          <div class="news">
+            <h2>{{ include.title }}</h2>
+            <div class="table-responsive">
+              <table class="table table-sm table-borderless">
+              {%- for item in include.items %}
+                <tr>
+                  <th scope="row" class="text-nowrap" style="width: 5.5rem">{{ item.years }}</th>
+                  <td>
+                    <span class="font-weight-bold">{{ item.role }}</span>, {{ item.place }}
+                    {%- if item.summary %}<br>
+                    {{ item.summary }}
+                    {%- endif %}
+                  </td>
+                </tr>
+              {%- endfor %}
+              </table>
+            </div>
+          </div>

@@ -11,7 +11,18 @@ profile:
   address: >
 
 news: true  # includes a list of news items
-experience: # shown below the selected papers, newest first
+education: # shown below the selected papers, newest first
+  - years: "2027"
+    role: Ph.D. in Electrical and Computer Engineering (expected)
+    place: Carnegie Mellon University
+    summary: Research on neural fields, representation learning, data compression, and spectral methods.
+  - years: "2023"
+    role: M.Sc. in Electrical and Computer Engineering
+    place: Carnegie Mellon University
+  - years: "2018"
+    role: B.Sc. in Electrical Engineering
+    place: King Saud University
+experience: # shown below education, newest first
   - years: "2026"
     role: Head Teaching Assistant
     place: Carnegie Mellon University
