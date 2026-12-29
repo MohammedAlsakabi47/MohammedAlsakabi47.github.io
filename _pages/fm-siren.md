@@ -6,6 +6,7 @@ description: Giving each neuron its own frequency cuts redundant features by abo
 keywords: implicit neural representations, SIREN, FINER, Nyquist, periodic activations
 og_image: https://malsakabi.com/assets/img/fm-siren/share.jpg
 nav: false
+mesh: true # loads the 3D viewer
 sitemap: false # remove once the page is linked from the publications list
 venue: Transactions on Machine Learning Research (TMLR), 2026
 authors:
@@ -32,7 +33,8 @@ links: # add the code link here when it is public
   - name: BibTeX
     url: "#bibtex"
     icon: fas fa-quote-right
-  - name: Google Research # placeholder: add a url line here when the page exists
+  - name: Google Research
+    url: https://research.google/pubs/fm-siren-fm-finer-implicit-neural-representation-using-nyquist-based-orthogonality/
     icon: fas fa-flask
 ---
 
@@ -94,11 +96,11 @@ With distinct frequencies, neurons overlap far less and the network reconstructs
 
 ## Images: about 6 dB better on Kodak
 
+On the Kodak set, FM-FINER averages 36.06 dB against 29.98 dB for FINER, the strongest baseline. Training takes as long as it does for the original networks.
+
 {% include paper/compare.html prefix="fm-siren/kodim05-" subject="Motorcycles" w="800" h="640" left="FINER|finer|26.98 dB" right="FM-FINER|fm-finer|33.44 dB" options="SIREN|siren|19.20 dB;WIRE|wire|24.23 dB;PE|pe|24.98 dB;FINER|finer|26.98 dB;TUNER|tuner|28.31 dB;Ground truth|gt|" %}
 
-<p class="paper-note">Drag across the image to compare, and pick the method on the left. This is a close-up of kodim05 from the Kodak set, fitted with two-layer networks. PSNR is for the whole image.</p>
-
-On the Kodak set, FM-FINER averages 36.06 dB against 29.98 dB for FINER, the strongest baseline. Training takes as long as it does for the original networks: 7.14 minutes for SIREN and FM-SIREN, 9.24 minutes for FINER and FM-FINER.
+<p class="paper-note">Close-up of kodim05 from the Kodak set, fitted with two-layer networks. PSNR is for the whole image.</p>
 
 ## Audio: over six times less error
 
@@ -115,13 +117,28 @@ Averaged over clips from the Spoken English Wikipedia dataset, FM-FINER reaches 
 
 <p class="paper-note">One second of the “1995 Pacific Grand Prix” clip. Red is the original, blue the reconstruction and black the error.</p>
 
+<div class="shots clips">
+<figure class="shot">
+<audio controls preload="none" src="{{ '/assets/audio/fm-siren/gt.mp3' | relative_url }}" aria-label="Ground truth"></audio>
+<figcaption><span class="method gt">Ground truth</span></figcaption>
+</figure>
+<figure class="shot">
+<audio controls preload="none" src="{{ '/assets/audio/fm-siren/fm-siren.mp3' | relative_url }}" aria-label="FM-SIREN"></audio>
+<figcaption><span class="method fm-siren">FM-SIREN <span class="ours">(our work)</span></span></figcaption>
+</figure>
+<figure class="shot">
+<audio controls preload="none" src="{{ '/assets/audio/fm-siren/fm-finer.mp3' | relative_url }}" aria-label="FM-FINER"></audio>
+<figcaption><span class="method fm-finer">FM-FINER <span class="ours">(our work)</span></span></figcaption>
+</figure>
+</div>
+
+<p class="paper-note">Ten seconds of the same clip, sampled at 4 kHz and played at matched volume.</p>
+
 ## 3D shapes: finer surface detail
 
 On four shapes from the Stanford 3D Scanning Repository, FM-FINER lowers the Chamfer distance (CD), a measure of surface error, by 27.68% to 55.15% against the strongest baseline.
 
-{% include paper/compare.html prefix="fm-siren/armadillo-" subject="Armadillo statue" w="578" h="565" width="36rem" left="FINER|finer|CD 0.5489" right="FM-FINER|fm-finer|CD 0.1410" options="SIREN|siren|CD 1.0178;FINER|finer|CD 0.5489;WIRE|wire|CD 0.3144;Ground truth|gt|" %}
-
-<p class="paper-note">Armadillo, fitted with three-layer networks. Look at the legs and hands. Lower CD is better.</p>
+{% include paper/compare.html prefix="fm-siren/armadillo-" subject="Armadillo statue" mesh="fm-siren/armadillo-" w="578" h="565" width="36rem" left="FINER|finer|CD 0.5489" right="FM-FINER|fm-finer|CD 0.1410" options="SIREN|siren|CD 1.0178;FINER|finer|CD 0.5489;WIRE|wire|CD 0.3144;Ground truth|gt|" %}
 
 ## Video: 2.9 to 7.1 dB better
 

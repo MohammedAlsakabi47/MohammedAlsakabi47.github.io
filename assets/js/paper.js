@@ -13,18 +13,26 @@
       percent = Math.max(0, Math.min(100, percent));
       view.style.setProperty('--pos', percent + '%');
       range.value = percent;
+      view.dispatchEvent(new Event('slide'));
     }
     function follow(event) {
       var rect = view.getBoundingClientRect();
       set((event.clientX - rect.left) / rect.width * 100);
     }
 
+    // Runs before the 3D view sees the event. There, only drags that start near the divider move it.
     view.addEventListener('pointerdown', function (event) {
+      if (view.classList.contains('turning')) {
+        var bar = view.querySelector('.compare-bar').getBoundingClientRect();
+        var near = Math.abs(event.clientX - bar.left) < 24;
+        view.classList.toggle('sliding', near);
+        if (!near) { return; }
+      }
       start = event;
       // A finger may be about to scroll the page, so wait to see which way it goes.
-      dragging = event.pointerType === 'mouse';
+      dragging = event.pointerType === 'mouse' || view.classList.contains('turning');
       if (dragging) { event.preventDefault(); view.setPointerCapture(event.pointerId); follow(event); }
-    });
+    }, true);
     view.addEventListener('pointermove', function (event) {
       if (!start) { return; }
       var dx = Math.abs(event.clientX - start.clientX);
@@ -36,8 +44,9 @@
       if (start) { follow(event); }
       start = null;
       dragging = false;
+      view.classList.remove('sliding');
     });
-    view.addEventListener('pointercancel', function () { start = null; dragging = false; });
+    view.addEventListener('pointercancel', function () { start = null; dragging = false; view.classList.remove('sliding'); });
     range.addEventListener('input', function () { set(Number(range.value)); });
 
     Array.prototype.forEach.call(buttons, function (button) {
@@ -54,6 +63,14 @@
       });
     });
     box.classList.add('ready');
+  });
+
+  // Play one clip at a time.
+  var clips = document.querySelectorAll('.paper audio');
+  Array.prototype.forEach.call(clips, function (clip) {
+    clip.addEventListener('play', function () {
+      Array.prototype.forEach.call(clips, function (other) { if (other !== clip) { other.pause(); } });
+    });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('.paper-bibtex button'), function (button) {

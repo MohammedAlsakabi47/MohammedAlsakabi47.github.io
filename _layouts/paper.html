@@ -28,4 +28,5 @@ layout: default
           </article>
 
         </div>
-        <script defer src="{{ '/assets/js/paper.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+        <script defer src="{{ '/assets/js/paper.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% if page.mesh %}
+        <script defer src="{{ '/assets/js/paper-3d.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}

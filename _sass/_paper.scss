@@ -117,6 +117,18 @@
   @media (min-width: 576px) {
     grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   }
+  &.clips {
+    grid-template-columns: minmax(0, 1fr);
+    @media (min-width: 576px) {
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    }
+    audio {
+      display: block;
+      width: 100%;
+      height: 44px;
+      color-scheme: dark;
+    }
+  }
   .shot {
     margin: 0;
     img {
@@ -194,24 +206,57 @@
     margin-top: 0.5rem;
     font-size: 0.9rem;
   }
+  // Not shown, but it lets people move the divider with the arrow keys.
   .compare-range {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 32px;
-    accent-color: var(--global-theme-color);
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .compare-view:focus-within {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+  }
+  // 3D view, shown over the images (assets/js/paper-3d.js)
+  .compare-canvas {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+    &:active { cursor: grabbing; }
+  }
+  .turning .compare-canvas { display: block; }
+  .turning .compare-bar {
+    pointer-events: auto;
+    cursor: ew-resize;
+  }
+  .compare-pick button, .compare-3d {
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--global-text-color);
+    font-size: 0.9rem;
+  }
+  .compare-3d {
+    margin-top: 0.25rem;
+    border-color: var(--global-text-color);
   }
   .compare-pick {
     display: flex;
     flex-wrap: wrap;
-    margin: 0 -0.25rem;
+    margin: 0.25rem -0.25rem 0;
     button {
-      min-height: 44px;
       margin: 0.25rem;
-      padding: 0.4rem 0.9rem;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 4px;
-      background: transparent;
-      color: var(--global-text-color);
-      font-size: 0.9rem;
       &[aria-pressed="true"] {
         border-color: var(--global-theme-color);
       }
