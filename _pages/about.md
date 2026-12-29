@@ -46,7 +46,7 @@ I am a fourth-year PhD student in the Electrical and Computer Engineering Depart
 </p>
 
 <p>
-My work primarily explores periodic embeddings and implicit neural representations, which allow neural networks to model signals such as images, audio, and video. More recently, I have been developing methods that help these networks represent signals more accurately without making them larger. You can learn more about these directions through my <a href="#selected-publications">Selected Publications</a>.
+My work primarily explores periodic embeddings and implicit neural representations, which allow neural networks to model signals such as images, audio, and video. More recently, I have been developing methods that help these networks represent signals more accurately without making them larger. You can learn more about these directions through my <a href="#selected-publications">Selected Publications [TMLR, MLSP'26, ITSC'25]</a>.
 </p>
 
 <p>
