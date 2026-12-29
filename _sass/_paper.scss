@@ -52,6 +52,11 @@
     flex-wrap: wrap;
     justify-content: center;
     margin: 1rem 0;
+    .icon {
+      width: 1.1em;
+      height: 1.1em;
+      vertical-align: -0.15em;
+    }
     .btn {
       min-height: 44px;
       margin: 0.25rem;

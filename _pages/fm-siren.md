@@ -28,7 +28,7 @@ links: # add the code link here when it is public
     icon: fas fa-file-pdf
   - name: arXiv
     url: https://arxiv.org/abs/2509.23438
-    icon: ai ai-arxiv
+    icon: arxiv
   - name: BibTeX
     url: "#bibtex"
     icon: fas fa-quote-right
@@ -45,7 +45,7 @@ links: # add the code link here when it is public
 {% include paper/shot.html img="fm-siren/cameraman-fm-finer.webp" method="FM-FINER" score="24.25 dB" alt="Sharpest reconstruction, showing the face, camera, tripod and background" w="559" h="559" eager=true %}
 </div>
 
-<p class="paper-note">The cameraman image rebuilt by single-layer networks and by the classical Discrete Sine Transform (DST), with the PSNR of each. Higher is better. Select any figure to enlarge it.</p>
+<p class="paper-note">The cameraman image rebuilt by single-layer networks and by the classical Discrete Sine Transform (DST), with the PSNR of each. Higher is better. Select any figure to enlarge it. Original photo: <a href="https://sipi.usc.edu/database/">USC-SIPI Image Database</a>.</p>
 
 ## Abstract
 
@@ -129,7 +129,7 @@ Both methods beat every baseline on all four test videos. FINER is the strongest
 
 {% include paper/compare.html prefix="fm-siren/cat-" subject="Close-up of a grey cat" w="800" h="640" left="FINER|finer|33.06 dB" right="FM-FINER|fm-finer|37.68 dB" options="SIREN|siren|31.32 dB;FINER|finer|33.06 dB;MIRE|mire|29.13 dB;Ground truth|gt|" %}
 
-<p class="paper-note">Close-up of one frame of the cat video. Look at the fur. PSNR is for the whole frame.</p>
+<p class="paper-note">Close-up of one frame of the cat video from the <a href="https://arxiv.org/abs/2006.09661">SIREN paper</a>. Look at the fur. PSNR is for the whole frame.</p>
 
 ## Related work
 
