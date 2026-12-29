@@ -162,6 +162,7 @@
     border-radius: 4px;
     cursor: ew-resize;
     touch-action: pan-y; // sideways drags move the divider, vertical ones scroll the page
+    -webkit-user-select: none;
     user-select: none;
   }
   .compare-view img {
@@ -173,7 +174,8 @@
     position: absolute;
     top: 0;
     left: 0;
-    clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+    // No calc() here: the site's CSS minifier breaks a var() inside it.
+    clip-path: polygon(0 0, var(--pos, 50%) 0, var(--pos, 50%) 100%, 0 100%);
   }
   .compare-bar {
     position: absolute;
@@ -184,7 +186,7 @@
     margin-left: -1px;
     background: #fff;
     box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
-    pointer-events: none;
+    touch-action: none; // a finger on the handle always moves it
     &::after {
       content: "\2194";
       position: absolute;
@@ -234,10 +236,6 @@
     &:active { cursor: grabbing; }
   }
   .turning .compare-canvas { display: block; }
-  .turning .compare-bar {
-    pointer-events: auto;
-    cursor: ew-resize;
-  }
   .compare-pick button, .compare-3d {
     min-height: 44px;
     padding: 0.4rem 0.9rem;

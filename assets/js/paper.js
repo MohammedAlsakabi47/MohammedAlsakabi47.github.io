@@ -30,7 +30,7 @@
       }
       start = event;
       // A finger may be about to scroll the page, so wait to see which way it goes.
-      dragging = event.pointerType === 'mouse' || view.classList.contains('turning');
+      dragging = event.pointerType === 'mouse' || event.target.className === 'compare-bar' || view.classList.contains('turning');
       if (dragging) { event.preventDefault(); view.setPointerCapture(event.pointerId); follow(event); }
     }, true);
     view.addEventListener('pointermove', function (event) {
