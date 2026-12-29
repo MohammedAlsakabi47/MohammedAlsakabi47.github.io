@@ -50,11 +50,11 @@ My work primarily explores periodic embeddings and implicit neural representatio
 </p>
 
 <p>
-Outside of research, I am interested in photography (see sample photos under <a href="/photography/">Photography</a>), as well as algorithmic stock and cryptocurrency trading. In my free time, I design and deploy original rule-based mid-frequency trading bots in Python on cloud infrastructure.
+Outside of research, I am interested in photography. I usually take photographs with mirrorless cameras when I travel and edit them myself, and I recently started aerial videography. See sample photos under <a href="/photography/">Photography</a>, and ask me about my complete portfolio if you are interested.
 </p>
 
 <p>
-If you are interested in learning more about my work, collaborating on research in representation learning for computer vision or vision-language models, or working together on algorithmic trading systems, feel free to <a href="mailto:{{ site.email | encode_email }}">reach out</a>.
+If you would like to learn more about my work or collaborate on research in representation learning for computer vision or vision-language models, feel free to <a href="mailto:{{ site.email | encode_email }}">reach out</a>.
 </p> 
 
 <!--- Put your address / P.O. box / other info right below your picture. You can also disable any these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
