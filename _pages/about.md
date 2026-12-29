@@ -11,7 +11,7 @@ profile:
   address: >
 
 news: true  # includes a list of news items
-experience: # shown between the news and the selected papers, newest first
+experience: # shown below the selected papers, newest first
   - years: "2026"
     role: Head Teaching Assistant
     place: Carnegie Mellon University
