@@ -15,7 +15,6 @@ education: # shown below the selected papers, newest first
   - years: "2027"
     role: Ph.D. in Electrical and Computer Engineering (expected)
     place: Carnegie Mellon University
-    summary: Research on neural fields, representation learning, data compression, and spectral methods.
   - years: "2023"
     role: M.Sc. in Electrical and Computer Engineering
     place: Carnegie Mellon University
