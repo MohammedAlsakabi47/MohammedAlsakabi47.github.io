@@ -1,0 +1,28 @@
+{%- comment -%}
+Audio comparison: a close-up of the curves with a divider, above one row per method with its error and a play button.
+  prefix: clips are /assets/audio/<prefix><file>.mp3
+  curves: _data/<curves>.json, a short piece of each clip in thousandths. "gt" is the original.
+  rows: "Name|file|error", best first, separated by ";". Methods missing from the curves file are shown as "(soon)".
+  ours: the files that are our work, separated by ","
+  left / right: the files shown first in the close-up
+  most: the largest error, which fills the whole bar
+{%- endcomment -%}
+{%- assign curves = site.data[include.curves] -%}
+{%- assign ours = include.ours | split: ',' -%}
+{%- assign rows = include.rows | split: ';' -%}
+{%- assign sides = 'left,right' | split: ',' -%}
+<div class="listen" data-audio="{{ include.prefix | prepend: '/assets/audio/' | relative_url }}" data-curves="{{ curves | jsonify | escape }}">
+<div class="listen-close">
+<p class="listen-key"><span class="method original">Original</span> <span>Sound wave, 60 milliseconds of the clip</span></p>
+<div class="compare-view">
+<svg class="listen-gt" viewBox="0 0 239 100" preserveAspectRatio="none" aria-hidden="true"><polyline></polyline></svg>
+{% for side in sides %}<svg class="compare-{{ side }}" viewBox="0 0 239 100" preserveAspectRatio="none" aria-hidden="true"><polyline></polyline></svg>
+{% endfor %}<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Position of the divider between the two curves">
+<div class="compare-bar"></div>
+</div>
+<div class="listen-now">{% for side in sides %}{% if side == 'left' %}{% assign first = include.left %}{% else %}{% assign first = include.right %}{% endif %}<span data-now="{{ side }}">{% for row in rows %}{% assign o = row | split: '|' %}{% if o[1] == first %}<span class="method {{ o[1] }}">{{ o[0] }}</span>{% endif %}{% endfor %}</span>{% endfor %}</div>
+</div>
+<p class="listen-head"><span>Press play to listen and to see the curve above</span> <span>MSE (× 10<sup>−3</sup>), lower is better</span></p>
+<div class="listen-row" data-file="gt" data-name="Original"><button type="button" aria-label="Play Original"><i class="fas fa-play" aria-hidden="true"></i></button><span class="method original">Original</span></div>
+{% for row in rows %}{% assign o = row | split: '|' %}{% assign file = o[1] %}<div class="listen-row" data-file="{{ file }}" data-name="{{ o[0] }}" data-side="{% if ours contains file %}right{% else %}left{% endif %}"><button type="button" aria-label="Play {{ o[0] }}"{% if curves[file] == nil %} disabled{% endif %}><i class="fas fa-play" aria-hidden="true"></i></button><span><span class="method {{ file }}">{{ o[0] }}</span>{% if ours contains file %} <small>(our work)</small>{% elsif curves[file] == nil %} <small>(audio soon)</small>{% endif %}</span><span class="listen-error"><i class="{{ file }}" style="width: {{ o[2] | times: 100.0 | divided_by: include.most | round: 2 }}%"></i></span><span class="listen-score">{{ o[2] }}</span></div>
+{% endfor %}</div>

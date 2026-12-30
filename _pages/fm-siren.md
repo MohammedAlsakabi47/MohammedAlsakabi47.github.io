@@ -1,7 +1,7 @@
 ---
 layout: paper
 permalink: /fm-siren/
-title: "FM-SIREN & FM-FINER: Implicit Neural Representation Using Nyquist-based Orthogonality"
+title: "FM-SIREN & FM-FINER: Implicit Neural Representations with Nyquist-Informed Harmonic Frequency Multipliers"
 description: Giving each neuron its own frequency cuts redundant features by about half and reconstructs signals more accurately.
 keywords: implicit neural representations, SIREN, FINER, Nyquist, periodic activations
 og_image: https://malsakabi.com/assets/img/fm-siren/share.jpg
@@ -98,7 +98,7 @@ With distinct frequencies, neurons overlap far less and the network reconstructs
 
 On the Kodak set, FM-FINER averages 36.06 dB against 29.98 dB for FINER, the strongest baseline. Training takes as long as it does for the original networks.
 
-{% include paper/compare.html prefix="fm-siren/kodim05-" subject="Motorcycles" w="800" h="640" left="FINER|finer|26.98 dB" right="FM-FINER|fm-finer|33.44 dB" options="SIREN|siren|19.20 dB;WIRE|wire|24.23 dB;PE|pe|24.98 dB;FINER|finer|26.98 dB;TUNER|tuner|28.31 dB;Ground truth|gt|" %}
+{% include paper/compare.html prefix="fm-siren/kodim05-" subject="Motorcycles" w="800" h="640" left="finer" right="fm-finer" options="SIREN|siren|19.20 dB;FINER|finer|26.98 dB;TUNER|tuner|28.31 dB;PE|pe|24.98 dB;WIRE|wire|24.23 dB;Ground truth|gt|" ours="FM-SIREN|fm-siren|32.86 dB;FM-FINER|fm-finer|33.44 dB" %}
 
 <p class="paper-note">Close-up of kodim05 from the Kodak set, fitted with two-layer networks. PSNR is for the whole image.</p>
 
@@ -106,47 +106,23 @@ On the Kodak set, FM-FINER averages 36.06 dB against 29.98 dB for FINER, the str
 
 Averaged over clips from the Spoken English Wikipedia dataset, FM-FINER reaches a mean squared error of 0.040 × 10<sup>−3</sup>, against 0.263 × 10<sup>−3</sup> for FINER, the strongest baseline.
 
-<div class="shots" style="--cols: 3">
-{% include paper/shot.html img="fm-siren/audio-gt.webp" method="Ground truth" alt="Waveform of the original one-second clip" w="717" h="659" %}
-{% include paper/shot.html img="fm-siren/audio-siren.webp" method="SIREN" score="MSE 0.00099" alt="Waveform fit with large errors in the loud parts" w="717" h="659" %}
-{% include paper/shot.html img="fm-siren/audio-finer.webp" method="FINER" score="MSE 0.00019" alt="Waveform fit with visible errors in the loud parts" w="717" h="659" %}
-{% include paper/shot.html img="fm-siren/audio-spder.webp" method="SPDER" score="MSE 0.00089" alt="Waveform fit with large errors in the loud parts" w="717" h="659" %}
-{% include paper/shot.html img="fm-siren/audio-fm-siren.webp" method="FM-SIREN" score="MSE 0.00003" alt="Waveform fit with an almost flat error line" w="717" h="659" %}
-{% include paper/shot.html img="fm-siren/audio-fm-finer.webp" method="FM-FINER" score="MSE 0.00001" alt="Waveform fit with an almost flat error line" w="717" h="659" %}
-</div>
+{% include paper/listen.html prefix="fm-siren/audio-" curves="fm_siren_audio" left="wire" right="fm-finer" most="6.819" ours="fm-siren,fm-finer" rows="FM-FINER|fm-finer|0.007;FM-SIREN|fm-siren|0.031;FINER|finer|0.237;SIREN|siren|1.319;Gauss|gauss|1.588;WIRE|wire|1.891;PE|pe|6.819" %}
 
-<p class="paper-note">One second of the “1995 Pacific Grand Prix” clip. Red is the original, blue the reconstruction and black the error.</p>
-
-<div class="shots clips">
-<figure class="shot">
-<audio controls preload="none" src="{{ '/assets/audio/fm-siren/gt.mp3' | relative_url }}" aria-label="Ground truth"></audio>
-<figcaption><span class="method gt">Ground truth</span></figcaption>
-</figure>
-<figure class="shot">
-<audio controls preload="none" src="{{ '/assets/audio/fm-siren/fm-siren.mp3' | relative_url }}" aria-label="FM-SIREN"></audio>
-<figcaption><span class="method fm-siren">FM-SIREN <span class="ours">(our work)</span></span></figcaption>
-</figure>
-<figure class="shot">
-<audio controls preload="none" src="{{ '/assets/audio/fm-siren/fm-finer.mp3' | relative_url }}" aria-label="FM-FINER"></audio>
-<figcaption><span class="method fm-finer">FM-FINER <span class="ours">(our work)</span></span></figcaption>
-</figure>
-</div>
-
-<p class="paper-note">Ten seconds of the same clip, sampled at 4 kHz and played at matched volume.</p>
+<p class="paper-note">Ten seconds of the “1995 Pacific Grand Prix” clip, sampled at 4 kHz. Gauss, WIRE and PE do not recover the speech, so they are almost silent.</p>
 
 ## 3D shapes: finer surface detail
 
 On four shapes from the Stanford 3D Scanning Repository, FM-FINER lowers the Chamfer distance (CD), a measure of surface error, by 27.68% to 55.15% against the strongest baseline.
 
-{% include paper/compare.html prefix="fm-siren/armadillo-" subject="Armadillo statue" mesh="fm-siren/armadillo-" w="578" h="565" width="36rem" left="FINER|finer|CD 0.5489" right="FM-FINER|fm-finer|CD 0.1410" options="SIREN|siren|CD 1.0178;FINER|finer|CD 0.5489;WIRE|wire|CD 0.3144;Ground truth|gt|" %}
+{% include paper/compare.html prefix="fm-siren/armadillo-" subject="Armadillo statue" w="578" h="565" width="36rem" mesh=true left="finer" right="fm-finer" options="SIREN|siren|CD 1.0178;FINER|finer|CD 0.5489;WIRE|wire|CD 0.3144;Ground truth|gt|" ours="FM-SIREN|fm-siren|CD 0.1846;FM-FINER|fm-finer|CD 0.1410" %}
 
 ## Video: 2.9 to 7.1 dB better
 
 Both methods beat every baseline on all four test videos. FINER is the strongest baseline on each.
 
-{% include paper/compare.html prefix="fm-siren/cat-" subject="Close-up of a grey cat" w="800" h="640" left="FINER|finer|33.06 dB" right="FM-FINER|fm-finer|37.68 dB" options="SIREN|siren|31.32 dB;FINER|finer|33.06 dB;MIRE|mire|29.13 dB;Ground truth|gt|" %}
+{% include paper/compare.html prefix="fm-siren/cat-" subject="Video of a grey cat" w="512" h="512" width="36rem" video=true left="finer" right="fm-finer" options="SIREN|siren|33.09 dB;FINER|finer|34.43 dB;SPDER|spder|32.42 dB;MIRE|mire|30.87 dB;Gauss|gauss|27.25 dB;PE|pe|21.57 dB;WIRE|wire|13.50 dB" ours="FM-SIREN|fm-siren|37.54 dB;FM-FINER|fm-finer|37.31 dB" %}
 
-<p class="paper-note">Close-up of one frame of the cat video from the <a href="https://arxiv.org/abs/2006.09661">SIREN paper</a>. Look at the fur. PSNR is for the whole frame.</p>
+<p class="paper-note">Three seconds of the cat video from the <a href="https://arxiv.org/abs/2006.09661">SIREN paper</a>. Look at the fur. PSNR is for the whole video.</p>
 
 ## Related work
 
@@ -160,7 +136,7 @@ Both methods beat every baseline on all four test videos. FINER is the strongest
 <div class="paper-bibtex" markdown="0">
 <button type="button">Copy BibTeX</button>
 <pre>@article{alsakabi2026fmsiren,
-  title   = {FM-SIREN \&amp; FM-FINER: Implicit Neural Representation Using Nyquist-based Orthogonality},
+  title   = {FM-SIREN \&amp; FM-FINER: Implicit Neural Representations with Nyquist-Informed Harmonic Frequency Multipliers},
   author  = {Alsakabi, Mohammed and Mobeirek, Wael and Dolan, John M. and Tonguz, Ozan K.},
   journal = {Transactions on Machine Learning Research},
   year    = {2026},

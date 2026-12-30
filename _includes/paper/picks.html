@@ -1,0 +1,11 @@
+{%- comment -%} The two groups of method buttons under a comparison. {%- endcomment -%}
+{%- assign sides = 'left,right' | split: ',' -%}
+<div class="picks">
+{% for side in sides %}{% if side == 'left' %}{% assign list = include.options | split: ';' %}{% assign first = include.left %}{% else %}{% assign list = include.ours | split: ';' %}{% assign first = include.right %}{% endif %}<div class="picks-side" data-side="{{ side }}" role="group" aria-label="{% if side == 'left' %}Other methods, on the left{% else %}Our work, on the right{% endif %}">
+<p class="picks-now" aria-live="polite">{% for option in list %}{% assign o = option | split: '|' %}{% if o[1] == first %}<span class="method {{ o[1] }}">{{ o[0] }}</span> {{ o[2] }}{% endif %}{% endfor %}</p>
+<p class="picks-head">{% if side == 'left' %}Other methods{% else %}Our work{% endif %}</p>
+<div class="picks-list">
+{% for option in list %}{% assign o = option | split: '|' %}<button type="button" aria-pressed="{% if o[1] == first %}true{% else %}false{% endif %}" data-file="{{ o[1] }}" data-name="{{ o[0] }}" data-score="{{ o[2] }}"><span class="method {{ o[1] }}">{{ o[0] }}</span></button>
+{% endfor %}</div>
+</div>
+{% endfor %}</div>

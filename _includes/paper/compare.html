@@ -1,22 +1,21 @@
 {%- comment -%}
-Comparison slider. Images are <prefix><file>.webp.
-  left / right: "Name|file|score"    options: the left-hand choices, separated by ";"
-  mesh: optional, /assets/ path prefix of <mesh><file>.bin files for a 3D view (see assets/js/paper-3d.js)
+Comparison slider: other methods on the left, ours on the right.
+  options / ours: "Name|file|score", separated by ";"
+  left / right: the file shown first on each side
+  prefix: images are /assets/img/<prefix><file>.webp
+  video: optional, set to true when /assets/video/<prefix><file>.mp4 exist. The images are then the posters.
+  mesh: optional, set to true when /assets/mesh/<prefix><file>.bin exist, for a 3D view (see assets/js/paper-3d.js)
 {%- endcomment -%}
 {%- assign base = include.prefix | prepend: '/assets/img/' | relative_url -%}
-{%- assign l = include.left | split: '|' -%}
-{%- assign r = include.right | split: '|' -%}
-{%- assign options = include.options | split: ';' -%}
+{%- assign clips = include.prefix | prepend: '/assets/video/' | relative_url -%}
+{%- assign sides = 'right,left' | split: ',' -%}
 <div class="compare"{% if include.width %} style="max-width: {{ include.width }}"{% endif %}>
-<div class="compare-view"{% if include.mesh %} data-mesh="{{ include.mesh | prepend: '/assets/mesh/' | relative_url }}" data-right="{{ r[1] }}"{% endif %}>
-<img src="{{ base }}{{ r[1] }}.webp" alt="{{ include.subject }}, {{ r[0] }}" width="{{ include.w }}" height="{{ include.h }}" loading="lazy">
-<img class="compare-top" src="{{ base }}{{ l[1] }}.webp" alt="{{ include.subject }}, {{ l[0] }}" width="{{ include.w }}" height="{{ include.h }}" loading="lazy">
+<div class="compare-view"{% if include.mesh %} data-mesh="{{ include.prefix | prepend: '/assets/mesh/' | relative_url }}"{% endif %}>
+{% for side in sides %}{% if side == 'left' %}{% assign list = include.options | split: ';' %}{% assign first = include.left %}{% else %}{% assign list = include.ours | split: ';' %}{% assign first = include.right %}{% endif %}{% for option in list %}{% assign o = option | split: '|' %}{% if o[1] == first %}{% if include.video %}<video class="compare-{{ side }}" src="{{ clips }}{{ first }}.mp4" poster="{{ base }}{{ first }}.webp" aria-label="{{ include.subject }}, {{ o[0] }}" width="{{ include.w }}" height="{{ include.h }}" preload="none" muted playsinline></video>{% else %}<img class="compare-{{ side }}" src="{{ base }}{{ first }}.webp" alt="{{ include.subject }}, {{ o[0] }}" width="{{ include.w }}" height="{{ include.h }}" loading="lazy">{% endif %}
+{% endif %}{% endfor %}{% endfor %}<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Position of the divider between the two methods">
 <div class="compare-bar"></div>
-<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Position of the divider between the two methods">
-</div>
-<div class="compare-labels"><span class="compare-left" aria-live="polite"><span class="method {{ l[1] }}">{{ l[0] }}</span> {{ l[2] }}</span><span><span class="method {{ r[1] }}">{{ r[0] }}{% if r[0] contains 'FM-' %} <span class="ours">(our work)</span>{% endif %}</span> {{ r[2] }}</span></div>
-<div class="compare-pick" role="group" aria-label="Method on the left">
-{% for option in options %}{% assign o = option | split: '|' %}<button type="button" aria-pressed="{% if o[1] == l[1] %}true{% else %}false{% endif %}" data-file="{{ o[1] }}" data-src="{{ base }}{{ o[1] }}.webp" data-score="{{ o[2] }}" data-alt="{{ include.subject }}, {{ o[0] }}"><span class="method {{ o[1] }}">{{ o[0] }}</span></button>
-{% endfor %}</div>
+{% if include.video %}<button class="compare-play" type="button" aria-label="Play both videos"><i class="fas fa-play" aria-hidden="true"></i></button>
+{% endif %}</div>
+{% include paper/picks.html options=include.options ours=include.ours left=include.left right=include.right %}
 {% if include.mesh %}<button class="compare-3d" type="button" hidden>Rotate in 3D</button>
 {% endif %}</div>

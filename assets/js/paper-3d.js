@@ -142,16 +142,18 @@
       redraw();
     }
     function chosen() {
-      return box.querySelector('.compare-pick [aria-pressed="true"]').getAttribute('data-file');
+      return ['left', 'right'].map(function (side) {
+        return box.querySelector('[data-side="' + side + '"] [aria-pressed="true"]').getAttribute('data-file');
+      });
     }
     function show() {
-      var name = chosen();
+      var names = chosen();
       toggle.disabled = true;
       toggle.textContent = 'Loading…';
-      return Promise.all([load(name), load(view.getAttribute('data-right'))]).then(function (pair) {
+      return Promise.all(names.map(load)).then(function (pair) {
         toggle.disabled = false;
         toggle.textContent = 'Back to images';
-        if (name !== chosen()) { return show(); }
+        if (names.join() !== chosen().join()) { return show(); }
         left = pair[0];
         right = pair[1];
         on = true;
@@ -171,7 +173,7 @@
 
     toggle.hidden = false;
     toggle.addEventListener('click', function () { if (on) { hide(); } else { show(); } });
-    box.querySelector('.compare-pick').addEventListener('click', function (event) {
+    box.querySelector('.picks').addEventListener('click', function (event) {
       if (on && event.target.closest('button')) { show(); }
     });
 
