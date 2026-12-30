@@ -118,7 +118,7 @@ Averaged over clips from the Spoken English Wikipedia dataset, FM-FINER reaches 
 
 {% include paper/listen.html prefix="fm-siren/audio-" curves="fm_siren_audio" left="finer" right="fm-finer" most="1.319" ours="fm-siren,fm-finer" rows="FM-FINER|fm-finer|0.007;FM-SIREN|fm-siren|0.031;FINER|finer|0.237;SIREN|siren|1.319" %}
 
-<p class="paper-note">Ten seconds of the “1995 Pacific Grand Prix” clip, sampled at 4 kHz.</p>
+<p class="paper-note">Ten seconds of the “1995 Pacific Grand Prix” clip, sampled at 4 kHz. Scores are for this clip.</p>
 
 ## 3D shapes: finer surface detail
 
