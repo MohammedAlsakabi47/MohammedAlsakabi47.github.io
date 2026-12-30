@@ -116,9 +116,9 @@ Averaged over clips from the Spoken English Wikipedia dataset, FM-FINER reaches 
 
 <p class="paper-setup"><i class="fas fa-layer-group" aria-hidden="true"></i> 2 hidden layers of 256 neurons</p>
 
-{% include paper/listen.html prefix="fm-siren/audio-" curves="fm_siren_audio" left="wire" right="fm-finer" most="6.819" ours="fm-siren,fm-finer" rows="FM-FINER|fm-finer|0.007;FM-SIREN|fm-siren|0.031;FINER|finer|0.237;SIREN|siren|1.319;Gauss|gauss|1.588;WIRE|wire|1.891;PE|pe|6.819" %}
+{% include paper/listen.html prefix="fm-siren/audio-" curves="fm_siren_audio" left="finer" right="fm-finer" most="1.319" ours="fm-siren,fm-finer" rows="FM-FINER|fm-finer|0.007;FM-SIREN|fm-siren|0.031;FINER|finer|0.237;SIREN|siren|1.319" %}
 
-<p class="paper-note">Ten seconds of the “1995 Pacific Grand Prix” clip, sampled at 4 kHz. Gauss, WIRE and PE do not recover the speech, so they are almost silent.</p>
+<p class="paper-note">Ten seconds of the “1995 Pacific Grand Prix” clip, sampled at 4 kHz.</p>
 
 ## 3D shapes: finer surface detail
 
