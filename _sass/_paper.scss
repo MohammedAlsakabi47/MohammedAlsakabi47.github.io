@@ -140,6 +140,13 @@
   font-size: 0.875rem;
 }
 
+.paper-setup {
+  margin: 1.25rem 0 0;
+  font-weight: 500;
+  i { margin-right: 0.35rem; }
+  + .compare, + .listen { margin-top: 0.75rem; }
+}
+
 // Comparison slider
 .compare, .listen {
   margin: 1.5rem auto;
