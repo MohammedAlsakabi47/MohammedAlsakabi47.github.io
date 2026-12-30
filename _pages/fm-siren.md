@@ -132,9 +132,9 @@ On four shapes from the Stanford 3D Scanning Repository, FM-FINER lowers the Cha
 
 Both methods beat every baseline on all four test videos. FINER is the strongest baseline on each.
 
-<p class="paper-setup"><i class="fas fa-layer-group" aria-hidden="true"></i> 3 hidden layers</p>
+<p class="paper-setup"><i class="fas fa-layer-group" aria-hidden="true"></i> 3 hidden layers of 2000 neurons</p>
 
-{% include paper/compare.html prefix="fm-siren/cat-" subject="Video of a grey cat" w="512" h="512" width="36rem" video=true left="finer" right="fm-finer" options="SIREN|siren|33.09 dB;FINER|finer|34.43 dB;SPDER|spder|32.42 dB;MIRE|mire|30.87 dB;Gauss|gauss|27.25 dB;PE|pe|21.57 dB;WIRE|wire|13.50 dB;Ground truth|gt|" ours="FM-SIREN|fm-siren|37.54 dB;FM-FINER|fm-finer|37.31 dB" %}
+{% include paper/compare.html prefix="fm-siren/cat-" subject="Video of a grey cat" w="512" h="512" width="36rem" video=true left="finer" right="fm-finer" options="SIREN|siren|33.09 dB;FINER|finer|34.43 dB;Ground truth|gt|" ours="FM-SIREN|fm-siren|37.54 dB;FM-FINER|fm-finer|37.31 dB" %}
 
 <p class="paper-note">Three seconds of the cat video from the <a href="https://arxiv.org/abs/2006.09661">SIREN paper</a>. Look at the fur. PSNR is for the whole video.</p>
 
