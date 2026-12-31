@@ -241,6 +241,19 @@
     box.classList.add('ready');
   });
 
+  // Result tables: show one group at a time.
+  each(document.querySelectorAll('.results'), function (box) {
+    var buttons = box.querySelectorAll('.results-picks button');
+    var groups = box.querySelectorAll('.results-group');
+    function show(index) {
+      each(buttons, function (button, i) { button.setAttribute('aria-pressed', i === index ? 'true' : 'false'); });
+      each(groups, function (group, i) { group.hidden = i !== index; });
+    }
+    each(buttons, function (button, i) { button.addEventListener('click', function () { show(i); }); });
+    show(0);
+    box.classList.add('ready');
+  });
+
   Array.prototype.forEach.call(document.querySelectorAll('.paper-bibtex button'), function (button) {
     button.addEventListener('click', function () {
       var text = button.parentNode.querySelector('pre').innerText;

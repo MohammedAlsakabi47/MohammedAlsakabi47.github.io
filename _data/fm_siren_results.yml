@@ -1,0 +1,93 @@
+# Result tables of the FM-SIREN page, from the paper. Shown by _includes/paper/results.html, which marks the best values.
+# Numbers are quoted to keep their last zeros.
+- name: Images
+  tables:
+    - title: PSNR (dB)
+      better: higher
+      columns: [Kodak, BSDS500, Circle pattern]
+      rows:
+        - [FM-FINER, "36.06", "45.49", "34.33"]
+        - [FM-SIREN, "35.62", "43.41", "34.32"]
+        - [FINER, "29.98", "36.05", "26.11"]
+        - [TUNER, "29.86", "33.17", "26.80"]
+        - [PE, "29.71", "34.68", "25.46"]
+        - [WIRE, "27.52", "31.30", "22.94"]
+        - [FreSh, "26.76", "29.79", "21.20"]
+        - [MIRE, "26.48", "29.57", "20.41"]
+        - [SIREN, "25.98", "29.01", "21.21"]
+        - [Gauss, "23.28", "24.50", "17.19"]
+        - [SPDER, "22.90", "25.29", "20.54"]
+    - title: SSIM
+      better: higher
+      columns: [Kodak, BSDS500, Circle pattern]
+      rows:
+        - [FM-FINER, "0.938", "0.993", "0.8768"]
+        - [FM-SIREN, "0.933", "0.990", "0.8771"]
+        - [FINER, "0.860", "0.959", "0.777"]
+        - [PE, "0.837", "0.937", "0.648"]
+        - [TUNER, "0.835", "0.938", "0.610"]
+        - [WIRE, "0.747", "0.874", "0.642"]
+        - [FreSh, "0.733", "0.855", "0.650"]
+        - [MIRE, "0.719", "0.858", "0.594"]
+        - [SIREN, "0.696", "0.826", "0.644"]
+        - [SPDER, "0.564", "0.684", "0.462"]
+        - [Gauss, "0.553", "0.624", "0.492"]
+- name: Audio
+  tables:
+    - title: MSE (× 10<sup>−3</sup>)
+      better: lower
+      columns: [Spoken Wikipedia]
+      rows:
+        - [FM-FINER, "0.040"]
+        - [FM-SIREN, "0.047"]
+        - [FINER, "0.263"]
+        - [SIREN, "0.513"]
+        - [SPDER, "1.476"]
+        - [WIRE, "5.812"]
+        - [Gauss, "5.948"]
+        - [MIRE, "6.117"]
+        - [PE, "6.884"]
+- name: 3D shapes
+  tables:
+    - title: Chamfer distance
+      better: lower
+      columns: [Thai Statue, Armadillo, Dragon, Asian Dragon]
+      rows:
+        - [FM-FINER, "0.2687", "0.1410", "0.1533", "0.2277"]
+        - [FM-SIREN, "0.3467", "0.1846", "0.1981", "0.3137"]
+        - [WIRE, "0.3715", "0.3144", "0.2608", "0.4132"]
+        - [Gauss, "0.5634", "0.3976", "10.1334", "0.4654"]
+        - [SPDER, "0.6412", "0.4734", "0.2965", "0.5226"]
+        - [FINER, "0.7234", "0.5489", "0.3892", "0.5928"]
+        - [PE, "0.7684", "0.3504", "2.3198", "0.6088"]
+        - [SIREN, "1.2119", "1.0178", "0.7627", "1.2076"]
+        - [MIRE, "1.7462", "1.0327", "1.1436", "0.9482"]
+    - title: IoU
+      better: higher
+      columns: [Thai Statue, Armadillo, Dragon, Asian Dragon]
+      rows:
+        - [FM-FINER, "0.9913", "0.9973", "0.9961", "0.9909"]
+        - [FM-SIREN, "0.9888", "0.9965", "0.9950", "0.9875"]
+        - [WIRE, "0.9877", "0.9939", "0.9932", "0.9842"]
+        - [PE, "0.9826", "0.9949", "0.9778", "0.9801"]
+        - [Gauss, "0.9819", "0.9925", "0.9558", "0.9815"]
+        - [SPDER, "0.9791", "0.9911", "0.9925", "0.9789"]
+        - [FINER, "0.9763", "0.9897", "0.9906", "0.9760"]
+        - [SIREN, "0.9598", "0.9803", "0.9810", "0.9508"]
+        - [MIRE, "0.9422", "0.9799", "0.9715", "0.9611"]
+- name: Video
+  tables:
+    - title: PSNR (dB)
+      better: higher
+      columns: [Cat, Bikes, Big Buck Bunny, Carphone]
+      rows:
+        - [FM-FINER, "37.31", "44.09", "37.12", "43.57"]
+        - [FM-SIREN, "37.54", "43.10", "34.71", "42.13"]
+        - [FINER, "34.43", "38.56", "30.54", "36.44"]
+        - [FreSh, "33.19", "36.15", "28.50", "24.12"]
+        - [SIREN, "33.09", "35.01", "28.83", "33.96"]
+        - [SPDER, "32.42", "37.23", "29.53", "35.84"]
+        - [MIRE, "30.87", "29.26", "27.09", "30.59"]
+        - [Gauss, "27.25", "26.15", "25.70", "28.34"]
+        - [PE, "21.57", "20.31", "19.12", "21.53"]
+        - [WIRE, "13.50", "10.59", "12.11", "10.61"]

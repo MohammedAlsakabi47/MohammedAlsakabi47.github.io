@@ -389,6 +389,46 @@
   }
 }
 
+// Result tables (_includes/paper/results.html): two side by side, one above the other on phones
+.results {
+  // The buttons already name the group. Without JavaScript all groups are shown, each with its heading.
+  &:not(.ready) .results-picks, &.ready h3 { display: none; }
+  .results-picks { display: block; }
+  .results-tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    margin: 1.25rem 0 1rem;
+  }
+  table {
+    flex: 1 1 20rem;
+    display: table;
+    max-width: 32rem;
+    font-variant-numeric: tabular-nums;
+    &:only-child { max-width: 28rem; }
+  }
+  caption {
+    padding: 0 0 0.35rem;
+    caption-side: top;
+    color: var(--global-text-color);
+    font-weight: 500;
+  }
+  th, td {
+    padding: 0.35rem 0 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    font-size: 0.875rem;
+    font-weight: inherit;
+    text-align: right;
+    vertical-align: bottom;
+    &:first-child {
+      padding-left: 0;
+      text-align: left;
+    }
+  }
+  thead th { font-weight: 500; }
+  .ours .method { font-weight: 500; }
+  strong { font-weight: 700; }
+}
 // Without JavaScript the controls do nothing, so hide them.
 .compare:not(.ready), .listen:not(.ready) {
   .compare-range, .compare-play, .picks-list, .picks-head, .listen-close, .listen-row button { display: none; }

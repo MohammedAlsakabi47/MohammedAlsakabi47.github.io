@@ -138,6 +138,12 @@ Both methods beat every baseline on all four test videos. FINER is the strongest
 
 <p class="paper-note">Three seconds of the cat video from the <a href="https://arxiv.org/abs/2006.09661">SIREN paper</a>. Look at the fur. PSNR is for the whole video.</p>
 
+## Full results
+
+{% include paper/results.html data="fm_siren_results" ours="FM-SIREN,FM-FINER" %}
+
+<p class="paper-note"><strong>Bold</strong> is the best result and <u>underlined</u> is the second best. Our work is in the first two rows.</p>
+
 ## Related work
 
 - [SIREN](https://arxiv.org/abs/2006.09661) introduced sine activations for implicit neural representations. FM-SIREN builds on it.
